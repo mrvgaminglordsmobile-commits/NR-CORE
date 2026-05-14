@@ -47,22 +47,14 @@ jobs:
       - name: Grant gradlew execute permission
         run: chmod +x gradlew
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+      - name: Build Bcore debug and release AAR
+        run: ./gradlew --no-daemon :Bcore:assembleDebug :Bcore:assembleRelease
 
-      - name: Build Bcore release AAR
-        run: ./gradlew --no-daemon :Bcore:assembleRelease
-
-      - name: Upload debug APK artifacts
+      - name: Upload Bcore AAR artifacts
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: debug-apk
-          path: NewBlackbox/NewBlackbox/app/build/outputs/apk/debug/*.apk
-
-      - name: Upload Bcore AAR artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bcore-release-aar
-          path: NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*release.aar
+          name: bcore-aars
+          path: |
+            NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*debug.aar
+            NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*release.aar
