@@ -1,9 +1,15 @@
-name: Android Build
+name: NewBlackbox Android Build
 
 on:
   push:
     branches: [main, master]
+    paths:
+      - 'NewBlackbox/NewBlackbox/**'
+      - '.github/workflows/newblackbox-android-build.yml'
   pull_request:
+    paths:
+      - 'NewBlackbox/NewBlackbox/**'
+      - '.github/workflows/newblackbox-android-build.yml'
   workflow_dispatch:
 
 jobs:
@@ -28,11 +34,12 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
 
       - name: Install Android SDK and NDK components
         run: |
-          sdkmanager --install "platform-tools" \
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0" \
             "ndk;29.0.13846066"
