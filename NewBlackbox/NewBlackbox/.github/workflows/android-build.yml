@@ -2,15 +2,16 @@ name: Android Build
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: NewBlackbox/NewBlackbox
 
     steps:
       - name: Checkout
@@ -26,11 +27,14 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
       - name: Install Android SDK and NDK components
         run: |
           sdkmanager --install "platform-tools" \
-            "platforms;android-34" \
-            "build-tools;34.0.0" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
             "ndk;29.0.13846066"
 
       - name: Grant gradlew execute permission
@@ -47,11 +51,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: NewBlackbox/NewBlackbox/app/build/outputs/apk/debug/*.apk
 
       - name: Upload Bcore AAR artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bcore-release-aar
-          path: Bcore/build/outputs/aar/*release.aar
+          path: NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*release.aar
