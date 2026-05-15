@@ -1,6 +1,7 @@
 package top.niunaijun.blackbox.core;
 
 
+import org.lsposed.lsparanoid.Obfuscate;
 import android.os.Process;
 import android.util.Log;
 
@@ -19,6 +20,7 @@ import top.niunaijun.blackbox.core.system.JarManager;
 import top.niunaijun.blackbox.utils.Slog;
 
 
+@Obfuscate
 public class NativeCore {
     public static final String TAG = "NativeCore";
 
@@ -38,6 +40,10 @@ public class NativeCore {
     public static native boolean disableHiddenApi();
     
     public static native boolean disableResourceLoading();
+
+    public static native void init_seccomp();
+
+    public static native String ActivateSdkLog();
 
     public static boolean disableHiddenApiWithFallback() {
         try {

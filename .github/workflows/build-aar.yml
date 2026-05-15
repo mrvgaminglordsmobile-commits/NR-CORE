@@ -1,0 +1,62 @@
+name: Build NewBlackbox AAR
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-aar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: NewBlackbox/NewBlackbox
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: NewBlackbox/NewBlackbox/*.gradle*
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and NDK components
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;29.0.13846066"
+
+      - name: Grant gradlew execute permission
+        run: chmod +x gradlew
+
+      - name: Build Bcore Release AAR
+        run: ./gradlew :Bcore:assembleRelease --no-daemon --stacktrace
+
+      - name: Build Bcore Debug AAR
+        run: ./gradlew :Bcore:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload Release AAR
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bcore-release-aar
+          path: NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*release*.aar
+
+      - name: Upload Debug AAR
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bcore-debug-aar
+          path: NewBlackbox/NewBlackbox/Bcore/build/outputs/aar/*debug*.aar
