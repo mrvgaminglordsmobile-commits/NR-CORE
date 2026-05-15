@@ -62,8 +62,8 @@ LOCAL_C_INCLUDES += $(LOCAL_PATH)/SandHook
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/KittyMemory
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/And64InlineHook
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/oxorany
-LOCAL_CFLAGS += -Wno-error=format-security -fvisibility=hidden -ffunction-sections -fdata-sections -w -std=c++17
-LOCAL_CPPFLAGS += -Wno-error=format-security -fvisibility=hidden -ffunction-sections -fdata-sections -w -Werror -fms-extensions
+LOCAL_CFLAGS += -Wno-error=format-security -fvisibility=hidden -ffunction-sections -fdata-sections -w
+LOCAL_CPPFLAGS += -Wno-error=format-security -fvisibility=hidden -ffunction-sections -fdata-sections -w -Werror -fms-extensions -std=c++17
 LOCAL_LDFLAGS += -Wl,--gc-sections,--strip-all,-z,max-page-size=16384
 LOCAL_ARM_MODE := arm
 
