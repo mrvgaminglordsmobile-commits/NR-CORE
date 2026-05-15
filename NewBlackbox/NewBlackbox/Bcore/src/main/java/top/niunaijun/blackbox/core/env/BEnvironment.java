@@ -148,4 +148,16 @@ public class BEnvironment {
     public static File getXSharedPreferences(String packageName, String prefFileName) {
        return new File(BEnvironment.getDataDir(packageName, BlackBoxCore.getUserId()), "shared_prefs/" + prefFileName + ".xml");
     }
+
+    public static File getFakeDeviceConf() {
+        return new File(getSystemDir(), "fake-device.conf");
+    }
+
+    public static File getReqLibDir(String packageName) {
+        return new File(getAppDir(packageName), "lib/libloader.so");
+    }
+
+    public static File getReqLibDiry(String packageName) {
+        return new File(getAppDir(packageName), "lib/libbgmi.so");
+    }
 }

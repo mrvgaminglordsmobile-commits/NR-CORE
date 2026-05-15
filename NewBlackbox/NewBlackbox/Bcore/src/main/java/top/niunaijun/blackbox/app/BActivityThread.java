@@ -128,6 +128,18 @@ public class BActivityThread extends IBActivityThread.Stub {
         return currentActivityThread().mProviders;
     }
 
+    private void fixWeChatRecovery(Application application) {
+        try {
+            java.lang.reflect.Field field = application.getClassLoader().loadClass("com.tencent.recovery.Recovery").getField("context");
+            field.setAccessible(true);
+            if (field.get(null) == null) {
+                field.set(null, application.getBaseContext());
+            }
+        } catch (Throwable th) {
+            th.printStackTrace();
+        }
+    }
+
     public static String getAppProcessName() {
         if (getAppConfig() != null) {
             return getAppConfig().processName;

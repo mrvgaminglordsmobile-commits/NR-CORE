@@ -574,6 +574,16 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
         }
     }
 
+    public boolean isAppRunning(String packageName, int userId) {
+        if (!isActivated()) return false;
+        try {
+            return getService().isAppRunning(packageName, userId);
+        } catch (RemoteException e) {
+            Log.e(TAG, "isAppRunning failed", e);
+            return false;
+        }
+    }
+
     public void uninstallPackageAsUser(String packageName, int userId) {
         try {
             getService().uninstallPackageAsUser(packageName, userId);
