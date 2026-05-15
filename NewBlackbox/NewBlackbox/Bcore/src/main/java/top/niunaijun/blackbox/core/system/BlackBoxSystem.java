@@ -26,7 +26,6 @@ import top.niunaijun.blackbox.core.system.user.BUserHandle;
 import top.niunaijun.blackbox.core.system.user.BUserManagerService;
 import top.niunaijun.blackbox.entity.pm.InstallOption;
 import top.niunaijun.blackbox.utils.FileUtils;
-import android.MetaCore.RemoteManager;
 
 import top.niunaijun.blackbox.core.system.JarManager;
 
@@ -85,11 +84,11 @@ public class BlackBoxSystem {
 
     private void initJarEnv() {
         try {
-            FileUtils.copyFile(BlackBoxCore.getContext().getAssets().open("junit.jar"), RemoteManager.JUNIT_JAR);
+            FileUtils.copyFile(BlackBoxCore.getContext().getAssets().open("junit.jar"), new java.io.File(BEnvironment.getCacheDir(), "junit.apk"));
         } catch (Throwable th) {
         }
         try {
-            FileUtils.copyFile(BlackBoxCore.getContext().getAssets().open("empty.jar"), RemoteManager.EMPTY_JAR);
+            FileUtils.copyFile(BlackBoxCore.getContext().getAssets().open("empty.jar"), new java.io.File(BEnvironment.getCacheDir(), "empty.jar"));
         } catch (Throwable e) {
             e.printStackTrace();
         }

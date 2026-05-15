@@ -95,12 +95,9 @@ dependencies {
 
     implementation 'com.github.tiann:FreeReflection:3.2.2'
 
-    // Kotlin stdlib (needed for MetaCore files from vbox-sdk)
+    // Kotlin stdlib
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
-
-    // zip4j (needed for Domen.java and Qlog.java remote ZIP download)
-    implementation 'net.lingala.zip4j:zip4j:2.11.5'
 }
 
 // BlackObfuscator configuration (from vbox-sdk)
@@ -108,14 +105,6 @@ BlackObfuscator {
     enabled true
     depth 3
     obfClass = [
-        "android.MetaCore.AdvancedPopupHelper",
-        "android.MetaCore.db",
-        "android.MetaCore.nk",
-        "android.MetaCore.PermissionManager",
-        "android.MetaCore.RemoteManager",
-        "android.MetaCore.Service.MetaActivationService",
-        "net_62v.external.MetaActivationManager",
-        "net_62v.external.MetaStorageManager",
         "top.niunaijun.blackbox.BlackBoxCore",
         "top.niunaijun.blackbox.app.BActivityThread",
         "top.niunaijun.blackbox.app.LauncherActivity",

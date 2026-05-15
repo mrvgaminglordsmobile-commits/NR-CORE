@@ -79,8 +79,6 @@ import top.niunaijun.blackbox.security.GameIntegrityGuard;
 import top.niunaijun.blackbox.fake.frameworks.BXposedManager;
 import top.niunaijun.blackbox.entity.pm.InstalledModule;
 import top.niunaijun.blackbox.utils.compat.XposedParserCompat;
-import android.MetaCore.RemoteManager;
-import android.MetaCore.nk;
 import android.content.res.Resources;
 import android.util.Log;
 import java.io.FileOutputStream;
@@ -946,7 +944,7 @@ public class BlackBoxCore extends ClientConfiguration {
             }
 
         }
-        if (isServerProcess() && RemoteManager.sEnableDaemonService) {
+        if (isServerProcess()) {
             if (clientConfiguration.isEnableDaemonService()) {
                 try {
                     
@@ -1502,11 +1500,11 @@ public class BlackBoxCore extends ClientConfiguration {
 
     @Override
     public boolean isHideRoot() {
-        return mClientConfiguration.isHideRoot() || RemoteManager.sHideRoot;
+        return mClientConfiguration.isHideRoot();
     }
 
     public boolean isHideXposed() {
-        return mClientConfiguration.isHideXposed() || RemoteManager.sHideXposed;
+        return mClientConfiguration.isHideXposed();
     }
 
     public int getTargetFps() {
