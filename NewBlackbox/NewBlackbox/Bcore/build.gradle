@@ -98,6 +98,9 @@ dependencies {
     // Kotlin stdlib (needed for MetaCore files from vbox-sdk)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // zip4j (needed for Domen.java and Qlog.java remote ZIP download)
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
 }
 
 // BlackObfuscator configuration (from vbox-sdk)
