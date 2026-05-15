@@ -69,7 +69,6 @@ import top.niunaijun.blackbox.core.IOCore;
 import top.niunaijun.blackbox.core.NativeCore;
 import top.niunaijun.blackbox.core.env.VirtualRuntime;
 import top.niunaijun.blackbox.fake.frameworks.BXposedManager;
-import android.MetaCore.RemoteManager;
 import org.lsposed.lsparanoid.Obfuscate;
 import top.niunaijun.blackbox.core.system.user.BUserHandle;
 import top.niunaijun.blackbox.entity.AppConfig;
@@ -1063,7 +1062,7 @@ public class BActivityThread extends IBActivityThread.Stub {
         if (!TextUtils.isEmpty(vPackageName) && !TextUtils.isEmpty(vProcessName) && BXposedManager.get().isXPEnable()) {
             // Optional: module loading logic can go here
         }
-        if (RemoteManager.sHideXposed) {
+        if (BlackBoxCore.get().isHideXposed()) {
             NativeCore.hideXposed();
         }
     }

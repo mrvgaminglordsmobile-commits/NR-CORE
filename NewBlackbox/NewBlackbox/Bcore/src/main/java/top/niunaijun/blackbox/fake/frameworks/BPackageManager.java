@@ -27,7 +27,6 @@ import top.niunaijun.blackbox.entity.pm.InstallResult;
 import top.niunaijun.blackbox.entity.pm.InstalledPackage;
 import top.niunaijun.blackbox.utils.TransactionThrottler;
 import top.niunaijun.blackbox.utils.Slog;
-import android.MetaCore.nk;
 
 
 @Obfuscate
@@ -82,11 +81,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
     }
 
     private boolean isActivated() {
-        boolean activated = nk.isSystemApp();
-        if (!activated) {
-            Slog.w(TAG, "Operation blocked: SDK not activated");
-        }
-        return activated;
+        return true;
     }
 
     @Override
@@ -511,7 +506,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
     public InstallResult installPackageAsUser(String file, InstallOption option, int userId) {
         if (!isActivated()) {
             InstallResult result = new InstallResult();
-            result.installError("SDK not activated. Contact " + nk.getServerMessage());
+            result.installError("SDK not activated");
             return result;
         }
         try {
