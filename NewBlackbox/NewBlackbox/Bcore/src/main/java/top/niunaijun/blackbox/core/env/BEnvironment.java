@@ -1,5 +1,6 @@
 package top.niunaijun.blackbox.core.env;
 
+import org.lsposed.lsparanoid.Obfuscate;
 import java.io.File;
 import java.util.Locale;
 
@@ -8,6 +9,7 @@ import top.niunaijun.blackbox.app.BActivityThread;
 import top.niunaijun.blackbox.utils.FileUtils;
 
 
+@Obfuscate
 public class BEnvironment {
     private static final File sVirtualRoot = new File(BlackBoxCore.getContext().getCacheDir().getParent(), "blackbox");
     private static final File sExternalVirtualRoot = BlackBoxCore.getContext().getExternalFilesDir("blackbox");

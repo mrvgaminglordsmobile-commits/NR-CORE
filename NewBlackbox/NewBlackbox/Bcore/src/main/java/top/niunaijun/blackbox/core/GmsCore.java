@@ -1,5 +1,6 @@
 package top.niunaijun.blackbox.core;
 
+import org.lsposed.lsparanoid.Obfuscate;
 import android.content.pm.PackageManager;
 
 import java.util.HashSet;
@@ -9,6 +10,7 @@ import top.niunaijun.blackbox.BlackBoxCore;
 import top.niunaijun.blackbox.entity.pm.InstallResult;
 
 
+@Obfuscate
 public class GmsCore {
     private static final String TAG = "GmsCore";
 
