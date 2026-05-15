@@ -44,7 +44,6 @@ Hook/UnixFileSystemHook.cpp \
 Hook/BinderHook.cpp \
 Hook/BaseHook.cpp \
 JniHook/JniHook.cpp \
-SandHook/ElfImg.cpp \
 oxorany/Tools.cpp \
 Substrate/hde64.c \
 Substrate/SubstrateHook.cpp \
